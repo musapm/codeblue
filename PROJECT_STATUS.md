@@ -22,54 +22,54 @@ UniAgent AI now has a **tested multi-tenant foundation plus real university mana
 - analytics from stored data only.
 Visitors need **anonymous sign-ins enabled** in Supabase Auth (currently disabled), and the assistant needs the API key.
 
-**Tickets & human handoff (Phase 7):** built and tested locally; **migration 13 is not applied** to "agent" yet (you asked to do the Supabase steps later). It includes:
+**Tickets & human handoff (Phase 7):** built and tested locally; **migration 13 applied to \"agent\"** (2026-11-29, byte-identical). It includes:
 - "My requests" for students and staff (new request, thread, reply, close);
 - staff queues by department, a ticket page (reply, status, priority, category, transfer, assignment, internal notes, history), and categories that route requests to departments;
 - "Ask a person" in the student chat, with opt-in sharing of the conversation;
 - AI help: a request draft from the student's own conversation, and a summary for staff stored as a labelled internal note (both need the API key);
 - in-app notifications (header bell and page).
 
-**Admin dashboard & analytics (Phase 8):** built and tested locally; **migration 14 is not applied** yet. It includes:
+**Admin dashboard & analytics (Phase 8):** built and tested locally; **migration 14 applied to \"agent\"** (2026-11-29, byte-identical). It includes:
 - an analytics page computed from stored records only: the assistants, knowledge gaps, requests and tickets, knowledge base, admissions inquiries, AI cost against budgets, and AI quality;
 - an AI quality page where reviewers handle unanswered questions and answers rated not helpful, one exchange at a time, without seeing who asked;
 - the last 7 days on the overview.
 
-**Academic assistant (Phase 9):** built and tested locally; **migration 15 is not applied** yet. It includes:
+**Academic assistant (Phase 9):** built and tested locally; **migration 15 applied to \"agent\"** (2026-11-29, byte-identical). It includes:
 - courses, with instructors assigned by academic managers and students joining with a code;
 - course materials uploaded by instructors through the knowledge pipeline (readable only inside the course);
 - AI study aids from those materials (summaries, practice quizzes, flashcards, study plans), switched on per course, labelled as AI-generated and private to each student;
 - class figures for instructors that never show an individual student's results.
 
-**Staff assistant (Phase 10):** built and tested locally; **migration 16 is not applied** yet. It includes:
+**Staff assistant (Phase 10):** built and tested locally; **migration 16 applied to \"agent\"** (2026-11-29, byte-identical). It includes:
 - questions over the documents a staff member may read, internal ones included, with sources and an optional department filter that only narrows the search;
 - AI drafts of emails, letters and announcements from those documents, with [placeholders] for missing details, kept privately for their author and never sent by the AI;
 - a ticket digest for people who work tickets (assigned to me, my departments, all), with contact details removed before the text goes to the AI;
 - its own switch (off by default), guidance, monthly budget and daily limit per person.
 
-**Service request workflows (Phase 11):** built and tested locally; **migration 17 is not applied** yet. It includes:
+**Service request workflows (Phase 11):** built and tested locally; **migration 17 applied to \"agent\"** (2026-11-29, byte-identical). It includes:
 - request forms that offices build themselves (English and Arabic), saved as drafts and published as versions that never change; each request keeps the version it was made with;
 - a confirmation step (review exactly what will be sent) and a tracking number (`R-00001`);
 - a status flow (in review, needs information, approved, rejected, completed, or cancelled by the requester), with messages, internal notes, assignment, and notifications for both sides;
 - an optional AI form suggestion: people describe what they need, and the right form opens pre-filled for them to check and confirm (off by default; never submits).
 
-**Campus map and assistant (Phase 12):** built and tested locally; **migration 18 is not applied** yet. It includes:
+**Campus map and assistant (Phase 12):** built and tested locally; **migration 18 applied to \"agent\"** (2026-11-29, byte-identical). It includes:
 - a campus directory with search in English and Arabic, and a simple map drawn from coordinates (no third-party map tiles);
 - location pages with the building and floor, weekly opening hours with "open now" in the university's time zone, accessibility facts (yes, no or not recorded) and contact details;
 - location management for campus managers (drafts until published);
 - optional AI campus answers from the directory only (off by default).
 
-**Voice (Phase 13):** built and tested locally; **migration 19 is not applied** yet. It includes:
+**Voice (Phase 13):** built and tested locally; **migration 19 applied to \"agent\"** (2026-11-29, byte-identical). It includes:
 - speech input (fills the message box) and read-aloud in the student and staff chats, switched on per university (off by default);
 - the browser's own speech features as the working provider, with a privacy notice;
 - a server provider interface with endpoints, a budget and a daily limit, but **no speech vendor connected** (a decision and a key are needed, docs/voice.md);
 - usage tracked separately (minutes, characters, people; no audio or text), priced with the university's own contract prices.
 
-**Notifications and integrations (Phase 14):** built and tested locally; **migration 20 is not applied** yet. It includes:
+**Notifications and integrations (Phase 14):** built and tested locally; **migration 20 applied to \"agent\"** (2026-11-29, byte-identical). It includes:
 - notification settings for each person (per kind: in the app, by email), followed when notifying;
 - an email outbox that keeps references only, with a sender interface, but **no email provider connected** (a decision and a key are needed);
 - an integrations page: a catalog of kinds, settings without secrets (only a secret's name), status, a log; **no connector built** (each needs a university's credentials).
 
-**Plans and subscriptions (Phase 15):** built and tested locally; **migration 21 is not applied** yet. It includes:
+**Plans and subscriptions (Phase 15):** built and tested locally; **migration 21 applied to \"agent\"** (2026-11-29, byte-identical). It includes:
 - plans entered by the platform team (features, limits, trial and grace days, an optional price in any currency; no prices built in);
 - a subscription per university: trial, paid period, past due, suspended, expired, cancelled; manual payments that renew;
 - limits enforced by the database (members, documents, monthly AI spending across all AI features);
@@ -85,17 +85,17 @@ Visitors need **anonymous sign-ins enabled** in Supabase Auth (currently disable
 | 4: Knowledge base | ✅ **Core complete, verified live (6/6).** Embeddings need a provider key (ADR-021) |
 | 5: Student assistant | 🟡 **Built and tested** (unit, DB, browser); migration 10 applied and verified. Answers need `ANTHROPIC_API_KEY`; the live eval and live chat test are pending |
 | 6: Admissions & leads | 🟡 **Built and tested** (unit, DB, browser); migration 11 applied and verified. Visitor flows need anonymous sign-ins (+ Turnstile recommended); the assistant needs `ANTHROPIC_API_KEY` |
-| 7: Tickets & human handoff | 🟡 **Built and tested locally** (unit, DB, browser). Migration 13 **not applied**; the AI help needs `ANTHROPIC_API_KEY` |
-| 8: Admin dashboard & analytics | 🟡 **Built and tested locally** (unit, DB, browser, visual check with fictional data). Migration 14 **not applied** |
-| 9: Academic assistant | 🟡 **Built and tested locally** (unit, DB, browser, visual check of the study components). Migration 15 **not applied**; generation needs `ANTHROPIC_API_KEY` |
-| 10: Staff assistant | 🟡 **Built and tested locally** (unit, DB, browser, visual check of a draft and the digest). Migration 16 **not applied**; the tools need `ANTHROPIC_API_KEY` |
-| 11: Workflow agents | 🟡 **Built and tested locally** (unit, DB, browser, visual check of the form, review step, timeline and form builder). Migration 17 **not applied**; form suggestions need `ANTHROPIC_API_KEY` |
-| 12: Campus map & assistant | 🟡 **Built and tested locally** (unit, DB, browser, visual check of the map and location form). Migration 18 **not applied**; campus answers need `ANTHROPIC_API_KEY` |
-| 13: Voice | 🟡 **Built and tested locally** (unit, DB, browser, visual check). Migration 19 **not applied**; browser speech works; no server speech vendor chosen or connected |
-| 14: Notifications & integrations | 🟡 **Built and tested locally** (unit, DB, browser). Migration 20 **not applied**; no email provider and no connectors (need a decision and credentials) |
-| 15: Subscriptions & commercial | 🟡 **Built and tested locally** (unit, DB, browser). Migration 21 **not applied**; payments are recorded by hand; the renewal check is run by hand until a scheduled job exists |
-| 16: Security, QA, production readiness | 🟡 **Review done; fixes built and tested locally** (unit, DB, browser). Migrations 22–23 **not applied**; two-step sign-in not tested live; the prompt-injection eval and the backup restore drill need your resources (docs/security-review.md) |
-| 17: Demo, deployment & launch | 🟡 **Ready to deploy, not deployed.** Demo reset (migration 24, not applied), monitoring, CI, runbooks and demo script built and tested locally. Deployment waits for your approval and the owner actions in `docs/launch-checklist.md` |
+| 7: Tickets & human handoff | 🟡 **Built and tested locally** (unit, DB, browser). Migration 13 applied (2026-11-29); the AI help needs `ANTHROPIC_API_KEY` |
+| 8: Admin dashboard & analytics | 🟡 **Built and tested locally** (unit, DB, browser, visual check with fictional data). Migration 14 applied (2026-11-29) |
+| 9: Academic assistant | 🟡 **Built and tested locally** (unit, DB, browser, visual check of the study components). Migration 15 applied (2026-11-29); generation needs `ANTHROPIC_API_KEY` |
+| 10: Staff assistant | 🟡 **Built and tested locally** (unit, DB, browser, visual check of a draft and the digest). Migration 16 applied (2026-11-29); the tools need `ANTHROPIC_API_KEY` |
+| 11: Workflow agents | 🟡 **Built and tested locally** (unit, DB, browser, visual check of the form, review step, timeline and form builder). Migration 17 applied (2026-11-29); form suggestions need `ANTHROPIC_API_KEY` |
+| 12: Campus map & assistant | 🟡 **Built and tested locally** (unit, DB, browser, visual check of the map and location form). Migration 18 applied (2026-11-29); campus answers need `ANTHROPIC_API_KEY` |
+| 13: Voice | 🟡 **Built and tested locally** (unit, DB, browser, visual check). Migration 19 applied (2026-11-29); browser speech works; no server speech vendor chosen or connected |
+| 14: Notifications & integrations | 🟡 **Built and tested locally** (unit, DB, browser). Migration 20 applied (2026-11-29); no email provider and no connectors (need a decision and credentials) |
+| 15: Subscriptions & commercial | 🟡 **Built and tested locally** (unit, DB, browser). Migration 21 applied (2026-11-29); payments are recorded by hand; the renewal check is run by hand until a scheduled job exists |
+| 16: Security, QA, production readiness | 🟡 **Review done; fixes built and tested locally** (unit, DB, browser). Migrations 22–23 applied (2026-11-29); two-step sign-in not tested live; the prompt-injection eval and the backup restore drill need your resources (docs/security-review.md) |
+| 17: Demo, deployment & launch | 🟡 **Ready to deploy, not deployed.** Demo reset (migration 24, applied 2026-11-29), monitoring, CI, runbooks and demo script built and tested locally. Deployment waits for your approval and the owner actions in `docs/launch-checklist.md` |
 
 ## Supabase project "agent"
 
@@ -103,7 +103,7 @@ Visitors need **anonymous sign-ins enabled** in Supabase Auth (currently disable
 | --- | --- |
 | Ref / URL | `zijruhuvzxtuudsvnwgy` · `https://zijruhuvzxtuudsvnwgy.supabase.co` |
 | Region / plan | eu-central-1 (Frankfurt) · **Free** (no backups) |
-| Schema | 32 tables + private tables, all with RLS. **11 migrations applied**, byte-identical to git (`supabase/README.md`). Migrations 12 to 24 (admissions maintenance through demo) are in git only, not applied. pgvector 0.8.2. Buckets `tenant-assets` (public logos) and `tenant-documents` (private originals) |
+| Schema | 32 tables + private tables, all with RLS. **All 24 migrations applied** (12–24 on 2026-11-29), byte-identical to git; file versions match the recorded versions (`supabase/README.md`). Advisors run after: no blocking findings (accepted list in `supabase/README.md`). pgvector 0.8.2. Buckets `tenant-assets` (public logos) and `tenant-documents` (private originals) |
 | Data | 1 fictional demo university ("Northbridge"). The Phase 3 live run's temporary accounts and test universities: see "Cleanup" below |
 | Advisors | Only documented, intended findings (`supabase/README.md`) |
 | Auth settings | **Not configured yet:** Site URL, redirect URLs, SMTP, email templates (owner action, `docs/authentication.md`) |
@@ -145,17 +145,17 @@ Visitors need **anonymous sign-ins enabled** in Supabase Auth (currently disable
 ### 2. Implemented but not connected to a real backend
 - **Student assistant** (chat, settings page, answer pipeline, budget): tested with a local database and a fake model. Its tables and functions are live on "agent". It needs an API key before it can answer anyone.
 - **Public admissions (inquiry form and admissions assistant):** live database, but visitors cannot get a session until anonymous sign-ins are enabled; the page then shows programs and says honestly that it cannot receive inquiries yet. Staff pages (inquiries, programs, analytics, settings) work with a normal account.
-- **Tickets & handoff (Phase 7):** pages, actions and database are tested locally (26 DB tests), but migration 13 is not on "agent", so the pages would fail against it until it is applied. Email notifications are queued by preference (Phase 14) but not sent: no email provider yet.
-- **Academic assistant (Phase 9):** tested locally (28 DB tests); migration 15 is not on "agent", so these pages would fail there until it is applied. Study aids also need the API key.
-- **Staff assistant (Phase 10):** tested locally (16 DB tests); migration 16 is not on "agent", so these pages would fail there until it is applied. All three tools need the API key.
-- **Service request workflows (Phase 11):** tested locally (20 DB tests); migration 17 is not on "agent", so these pages would fail there until it is applied. Forms and requests work without the API key; only suggestions need it.
-- **Campus (Phase 12):** tested locally (9 DB tests); migration 18 is not on "agent", so these pages would fail there until it is applied. The directory works without the API key; only campus answers need it.
-- **Voice (Phase 13):** tested locally (8 DB tests) and with fake speech APIs; migration 19 is not on "agent". The server provider has no vendor connected, and real speech in a real browser was not tested here (no microphone in the test browser).
-- **Notifications and integrations (Phase 14):** tested locally (6 DB tests) and with a fake email sender; migration 20 is not on "agent". Emails stay queued until a provider and a worker exist; integrations keep settings only.
-- **Plans and subscriptions (Phase 15):** tested locally (9 DB tests); migration 21 is not on "agent". Until a plan is assigned, universities keep working without limits, as today.
-- **Analytics & AI quality (Phase 8):** tested locally (25 DB tests); migration 14 is not on "agent", so these pages would fail there until it is applied. The overview fails soft (it shows that figures are unavailable).
+- **Tickets & handoff (Phase 7):** pages, actions and database are tested locally (26 DB tests), and migration 13 is applied to "agent". Email notifications are queued by preference (Phase 14) but not sent: no email provider yet.
+- **Academic assistant (Phase 9):** tested locally (28 DB tests); migration 15 is applied to \"agent\". Study aids also need the API key.
+- **Staff assistant (Phase 10):** tested locally (16 DB tests); migration 16 is applied to \"agent\". All three tools need the API key.
+- **Service request workflows (Phase 11):** tested locally (20 DB tests); migration 17 is applied to \"agent\". Forms and requests work without the API key; only suggestions need it.
+- **Campus (Phase 12):** tested locally (9 DB tests); migration 18 is applied to \"agent\". The directory works without the API key; only campus answers need it.
+- **Voice (Phase 13):** tested locally (8 DB tests) and with fake speech APIs; migration 19 is applied to \"agent\". The server provider has no vendor connected, and real speech in a real browser was not tested here (no microphone in the test browser).
+- **Notifications and integrations (Phase 14):** tested locally (6 DB tests) and with a fake email sender; migration 20 is applied to \"agent\". Emails stay queued until a provider and a worker exist; integrations keep settings only.
+- **Plans and subscriptions (Phase 15):** tested locally (9 DB tests); migration 21 is applied to \"agent\". Until a plan is assigned, universities keep working without limits, as today.
+- **Analytics & AI quality (Phase 8):** tested locally (25 DB tests); migration 14 is applied to \"agent\". The overview fails soft (it shows that figures are unavailable).
 - **Contact/demo form:** validates; not stored (`platform_inquiries` not built).
-- **Rate limiting:** shared across server instances through the database once migration 22 is applied and `RATE_LIMIT_SECRET` is set; until then, per instance (Phase 16).
+- **Rate limiting:** shared across server instances through the database now that migration 22 is applied, once `RATE_LIMIT_SECRET` is set; until then, per instance (Phase 16).
 
 ### 3. UI-only / placeholder
 Module pages for
@@ -170,7 +170,7 @@ self-service join · campus routes, holiday calendars and public access to the d
 | Issue | Severity |
 | --- | --- |
 | Email-based auth flows (sign-up confirmation, password reset) unverified: need Supabase Auth URL, SMTP and template settings | High (owner action) |
-| ~~In-memory rate limiting, IP from a spoofable header~~ Fixed in Phase 16 (shared counters, `TRUSTED_IP_HEADER`); needs migration 22 and `RATE_LIMIT_SECRET` | Done in code |
+| ~~In-memory rate limiting, IP from a spoofable header~~ Fixed in Phase 16 (shared counters, `TRUSTED_IP_HEADER`); migration 22 applied; needs `RATE_LIMIT_SECRET` | Done in code |
 | No backups on the Free plan | High before real data |
 | Replaced logo files are not deleted from storage (only the reference changes) | Low (cleanup job later) |
 | Deleting the account of a university's only owner is blocked by the owner guard (transfer ownership first). No self-service account deletion exists yet | Low (by design; document in support runbook) |
@@ -197,7 +197,7 @@ Real defects found by the live run and fixed:
 - An owner was offered a button to remove their own owner role. It is now hidden; the database already refused it if they were the last owner.
 
 ## Decisions and actions needed from you
-0. **Phases 6–17:** **apply migrations 12 to 24** together when you do the Supabase steps; I can do all thirteen in one session. Then:
+0. **Phases 6–17:** migrations 12 to 24 are **applied to "agent"** (2026-11-29; byte-identical; DB tests 306/306; advisors: no blocking findings). The pages for these phases can now be tried against "agent" once the app is pointed at it (Vercel variables below). Next steps for you:
    - turn on the `ticketing` feature for a university and add categories under Tickets → Categories & routing;
    - give someone the "AI quality reviewer" role if you want reviews done by someone other than the owner;
    - give teaching staff the new "Faculty member" role, create a course under Academic assistant, and assign its instructor;
@@ -211,7 +211,7 @@ Real defects found by the live run and fixed:
    - **Enable anonymous sign-ins** in Supabase Auth: Authentication → Sign In / Providers. Without them, visitors cannot send inquiries or use the admissions assistant.
    - **Recommended:** Cloudflare Turnstile. Put the site key in `NEXT_PUBLIC_TURNSTILE_SITE_KEY` and the secret key in Supabase Auth CAPTCHA protection, and enable both together (`docs/authentication.md`, steps 7–8).
    - **Turn on the admissions feature and publish a page** for a university, when you want a live run with real data.
-   - **Migration 12** (audited inquiry export and anonymous-visitor cleanup) is ready in git, but **not applied**. I can apply it whenever you do the Supabase steps. Then enable `pg_cron` and schedule the cleanup (`supabase/README.md`).
+   - **Migration 12** (audited inquiry export and anonymous-visitor cleanup) is applied. Enable `pg_cron` and schedule the cleanup when you want it (`supabase/README.md`).
    **Phase 5:**
    - **Set `ANTHROPIC_API_KEY`** in the environment settings. Note that anyone using the environment can read it. Then start a new session.
    - **Approve the eval run** (about USD 0.15–0.50).

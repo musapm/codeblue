@@ -11,7 +11,8 @@
 
 ## Owner actions before launch
 - [ ] Choose domains, plans and the email provider; confirm data-residency needs of the first universities
-- [ ] Apply migrations 12–24 to the production database; bootstrap the platform owner
+- [x] Apply migrations 12–24 to the database ("agent", 2026-11-29; byte-identical, advisors reviewed)
+- [ ] Bootstrap the platform owner
 - [ ] Configure Supabase Auth (URLs, SMTP, templates, TOTP, anonymous sign-ins, CAPTCHA)
 - [ ] Set production environment variables, including `ANTHROPIC_API_KEY` and `RATE_LIMIT_SECRET`
 - [ ] **Approve the first production deployment**

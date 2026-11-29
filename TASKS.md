@@ -107,11 +107,11 @@ Current state: `PROJECT_STATUS.md` · Audit history: `docs/IMPLEMENTATION_AUDIT.
 - [ ] **Owner:** enable anonymous sign-ins (+ Turnstile site key and Supabase CAPTCHA together)
 - [~] Live run: spec written (`e2e/live/live-admissions.spec.ts`), **not run**. Needs anonymous sign-ins; the admissions question also needs the API key
 - [x] Eval cases for the admissions assistant (`evals/admissions`, 10 cases). Built; needs the key to run
-- [~] Migration 12 (`admissions_maintenance`): audited lead export (button on the inquiry page) and the anonymous-visitor cleanup. 6 DB tests. **Not applied yet**; then schedule the cleanup with pg_cron (`supabase/README.md`)
+- [~] Migration 12 (`admissions_maintenance`): audited lead export (button on the inquiry page) and the anonymous-visitor cleanup. 6 DB tests. Applied 2026-11-29; next, schedule the cleanup with pg_cron (`supabase/README.md`)
 - [ ] Retention periods for inquiries (policy decision)
 - [ ] Email notification to the admissions office on new inquiries (needs the email provider, Phase 14)
 
-## Phase 7: Tickets & human handoff 🟡 built and tested locally; migration 13 not applied
+## Phase 7: Tickets & human handoff 🟡 built and tested locally; migration 13 applied 2026-11-29
 
 - [x] Migration 13 `tickets`: categories with routing, tickets, public thread, internal notes in their own table, history, in-app notifications, AI gate and usage (ADR-027). 26 DB tests, local only
 - [x] Privacy in the database: requesters never read internal notes or history (even if they are staff); department staff see only their queues; general queue for `tickets.read_all`; transfers and assigning others need `tickets.assign`
@@ -122,14 +122,14 @@ Current state: `PROJECT_STATUS.md` · Audit history: `docs/IMPLEMENTATION_AUDIT.
 - [x] AI: draft a request from the student's own conversation (editable, never sent by the AI); staff summary stored as a labelled internal note; low effort, structured output, budget and 30 calls per person per day
 - [x] Notifications: header bell with the unread count, notifications page, mark all read (in-app only)
 - [x] Tests: unit 168, DB 168, browser 100 (8 new); visual check of the thread and forms (en/ar)
-- [ ] **Apply migration 13** to "agent" (with your Supabase session), then a live run: a student request, staff reply, note, transfer, notifications, AI draft/summary (needs the API key)
+- [~] ~~Apply migration 13~~ applied 2026-11-29, then a live run: a student request, staff reply, note, transfer, notifications, AI draft/summary (needs the API key)
 - [ ] Attachments on tickets (storage bucket + scanning)
 - [ ] SLAs and reminders; assignment rules beyond categories (round robin, workload)
 - [ ] Email notifications (needs the email provider, Phase 14)
 - [ ] Eval cases for the ticket draft and summary
 - [ ] Retention periods for closed tickets (policy decision)
 
-## Phase 8: Admin dashboard & analytics 🟡 built and tested locally; migration 14 not applied
+## Phase 8: Admin dashboard & analytics 🟡 built and tested locally; migration 14 applied 2026-11-29
 
 - [x] Migration 14 `analytics`: `analytics_overview` (assistants, tickets, admissions, knowledge, AI cost, quality counts) computed from stored rows in the university's own days; knowledge gaps grouped by question; flagged answers; reviews (ADR-028). 25 DB tests, local only
 - [x] Privacy in the database: aggregate numbers only for `analytics.view`; costs for `analytics.ai_costs.view`; gap questions for `quality.review`/`knowledge.manage`; flagged answers for `quality.review`; never who asked; contact details, links and long numbers redacted; answers withheld when the reviewer cannot read the documents behind them
@@ -139,13 +139,13 @@ Current state: `PROJECT_STATUS.md` · Audit history: `docs/IMPLEMENTATION_AUDIT.
 - [x] People are told in both assistants that unanswered and rated questions may be reviewed without their identity
 - [x] Shared chart components (column chart with table view and keyboard tooltips, ranked bars, stat tiles, budget meters); two accessibility issues in the old charts fixed
 - [x] Tests: unit 176, DB 193, browser 109 (9 new); visual check with fictional data (en/ar)
-- [ ] **Apply migration 14** to "agent" (with migrations 12 and 13), then a live look at real figures
+- [~] ~~Apply migration 14~~ applied 2026-11-29, then a live look at real figures
 - [ ] Rollup tables if a university's volume makes the dashboard slow
 - [ ] AI clustering of similar gap questions (needs the API key)
 - [ ] Export (CSV) and scheduled email digests of the figures (needs the email provider)
 - [ ] Platform-wide usage across universities (Phase 15)
 
-## Phase 9: Academic assistant 🟡 built and tested locally; migration 15 not applied
+## Phase 9: Academic assistant 🟡 built and tested locally; migration 15 applied 2026-11-29
 
 - [x] Migration 15 `academic`: Faculty member role; courses (per-course enablement, join codes), enrollment, course materials in the knowledge pipeline, academic settings (budget, daily limit), private study aids with server-side quiz grading, progress, class figures (ADR-029). 28 DB tests, local only
 - [x] Course materials readable only inside the course; never in the knowledge base or the general assistant; Phase 4 rules unchanged (all knowledge tests still pass)
@@ -153,13 +153,13 @@ Current state: `PROJECT_STATUS.md` · Audit history: `docs/IMPLEMENTATION_AUDIT.
 - [x] Pages: My courses (join with a code), course page (materials, study tools, my study aids), study aid page (quiz, flashcards, study plan), course management (details, tools, materials upload/publish/delete, enrollment and roster, instructors, class figures), academic admin (courses, budget, activity)
 - [x] Analytics: academic card, cost and budget; course materials excluded from the knowledge figures
 - [x] Tests: unit 191, DB 221, browser 115 (6 new); visual check of the study components (en/ar)
-- [ ] **Apply migration 15** (with 12–14), then a live run: create a course, upload and publish a material, join as a student, make each study aid (needs the API key), take a quiz, check the class figures
+- [~] ~~Apply migration 15~~ applied 2026-11-29, then a live run: create a course, upload and publish a material, join as a student, make each study aid (needs the API key), take a quiz, check the class figures
 - [ ] Eval set for the study tools (accuracy against the materials, Arabic and English)
 - [ ] Instructor-reviewed quizzes shared with the class
 - [ ] Students' own uploads (storage, scanning, quotas)
 - [ ] Enrollment from the student information system (Phase 14)
 
-## Phase 10: Staff assistant 🟡 built and tested locally; migration 16 not applied
+## Phase 10: Staff assistant 🟡 built and tested locally; migration 16 applied 2026-11-29
 
 - [x] Migration 16 `staff`: staff assistant settings (switch, guidance, budget, daily limit), `staff` conversations, private drafts, the staff gate, drafting and ticket-digest functions, `search_knowledge` with a department filter, staff usage in analytics (ADR-030). 16 DB tests, local only
 - [x] Department-scoped internal search: the staff chat with an optional department filter that only narrows what the person may read; staff conversations kept apart from student ones
@@ -167,12 +167,12 @@ Current state: `PROJECT_STATUS.md` · Audit history: `docs/IMPLEMENTATION_AUDIT.
 - [x] Ticket summaries: an AI digest of the open tickets the person works (mine, my departments, all), with contact details redacted before sending, references checked and linked; not stored
 - [x] Settings page (switch, guidance, budget, daily limit, this month's use); analytics staff card, cost and budget
 - [x] Permission tests: DB (gate, settings, conversations, department-scoped search, drafts, digest scope, usage, audit), unit 212 (21 new), browser 124 (9 new); visual check of a draft and the digest (en/ar)
-- [ ] **Apply migration 16** (with 12–15), turn on the `staff_assistant` feature and the switch, then a live run: a question with and without a department filter, a draft in each language, a digest per view (needs the API key)
+- [~] ~~Apply migration 16~~ applied 2026-11-29, turn on the `staff_assistant` feature and the switch, then a live run: a question with and without a department filter, a draft in each language, a digest per view (needs the API key)
 - [ ] Eval set for the staff tools (grounding of drafts, digest faithfulness, Arabic and English)
 - [ ] Send a draft from the app (needs email integration, Phase 14); shared templates
 - [ ] Semantic search (embeddings, ADR-021) for better internal retrieval
 
-## Phase 11: Workflow agents 🟡 built and tested locally; migration 17 not applied
+## Phase 11: Workflow agents 🟡 built and tested locally; migration 17 applied 2026-11-29
 
 - [x] Migration 17 `workflows`: versioned request forms (drafts, published versions that never change), requests with tracking numbers and answers checked against their version, the status flow, comments and internal notes, assignment, request notifications, form-suggestion settings and gate, analytics counts (ADR-031). 20 DB tests, local only
 - [x] Confirmation step: review exactly what will be sent and the form's confirmation text before submitting; a changed form must be reviewed again
@@ -180,58 +180,58 @@ Current state: `PROJECT_STATUS.md` · Audit history: `docs/IMPLEMENTATION_AUDIT.
 - [x] Staff pages: queue (mine, my departments, unassigned, all), request page (next step with a message, assignment, internal notes), form builder (fields in English and Arabic, choices, order) with drafts, publishing and versions, suggestion settings
 - [x] Notifications for requests in the existing bell and page; service requests in analytics
 - [x] Tests: unit 226 (14 new), DB 257 (20 new), browser 133 (9 new); visual check (en/ar)
-- [ ] **Apply migration 17** (with 12–16), turn on `workflow_agent`, publish the first forms, then a live run of a request end to end (and a form suggestion, with the API key)
+- [~] ~~Apply migration 17~~ applied 2026-11-29, turn on `workflow_agent`, publish the first forms, then a live run of a request end to end (and a form suggestion, with the API key)
 - [ ] Attachments on requests (storage, scanning, quotas)
 - [ ] Multi-step approval chains and deadlines with reminders
 - [ ] Email notifications (Phase 14)
 - [ ] Eval set for the form suggestion; starting a request from the student chat
 
-## Phase 12: Campus map & assistant 🟡 built and tested locally; migration 18 not applied
+## Phase 12: Campus map & assistant 🟡 built and tested locally; migration 18 applied 2026-11-29
 
 - [x] Migration 18 `campus`: locations (buildings and what is inside them, coordinates, weekly hours, accessibility facts, contact, other names), search in both languages, campus answers settings and gate, the answers' cost in analytics (ADR-032). 9 DB tests, local only
 - [x] Locations admin: create, edit, publish, delete (drafts hidden from members)
 - [x] Search, a simple map from coordinates (no map tiles; keyboard accessible), location pages with hours and open now in the university's time zone, accessibility (yes / no / not recorded) and contact
 - [x] AI campus answers from the matching location records only ("open now" computed by the app), off by default
 - [x] Tests: unit 235 (9 new), DB 266 (9 new), browser 140 (7 new); visual check (en/ar)
-- [ ] **Apply migration 18** (with 12–17), turn on `campus_assistant`, publish the first locations, then a live run (search, a campus question with the API key)
+- [~] ~~Apply migration 18~~ applied 2026-11-29, turn on `campus_assistant`, publish the first locations, then a live run (search, a campus question with the API key)
 - [ ] A drawn campus plan or real map tiles (needs a provider and a privacy decision); routes and indoor directions
 - [ ] Holiday calendars and exceptions; public access to the directory for visitors
 - [ ] Campus answers inside the student chat; eval set for campus answers
 
-## Phase 13: Voice 🟡 built and tested locally; migration 19 not applied
+## Phase 13: Voice 🟡 built and tested locally; migration 19 applied 2026-11-29
 
 - [x] Migration 19 `voice`: settings (off by default; input and read-aloud; browser or server provider; the university's prices, budget, daily input limit), separate usage table without audio or text, the server gate, usage figures, voice use in analytics (ADR-033). 8 DB tests, local only
 - [x] Provider interface: browser speech (working) and a server `SpeechProvider` with endpoints, budget and limits (no vendor connected)
 - [x] Microphone and read-aloud in the student and staff chats; privacy notice; Voice settings page with contract prices, usage and the provider evaluation
 - [x] Provider and cost evaluation: `docs/voice.md`
 - [x] Tests: unit 249 (14 new), DB 274 (8 new), browser 144 (4 new); visual check (en/ar)
-- [ ] **Apply migration 19** (with 12–18), turn on `voice`, then test dictation and read-aloud on real devices (Arabic and English)
+- [~] ~~Apply migration 19~~ applied 2026-11-29, turn on `voice`, then test dictation and read-aloud on real devices (Arabic and English)
 - [ ] **Decision:** a server speech vendor (only if browser speech is not good enough); then write and test its adapter
 - [ ] Voice in the public admissions assistant; an Arabic dialect setting per university; streaming speech input
 
-## Phase 14: Notifications & integrations 🟡 built and tested locally; migration 20 not applied
+## Phase 14: Notifications & integrations 🟡 built and tested locally; migration 20 applied 2026-11-29
 
 - [x] Migration 20 `notifications_integrations`: preferences, the email outbox (references only), notify functions following preferences, integrations with status, log and secret names (ADR-034). 6 DB tests, local only
 - [x] Notification settings page; integrations list, create, edit, status, delete, log; outbox counts
 - [x] Email sender interface and delivery round (tested with fakes)
 - [x] Tests: unit 255 (6 new), DB 280 (6 new), browser 149 (5 new)
-- [ ] **Apply migration 20** (with 12–19), turn on `integrations`, then check preferences live
+- [~] ~~Apply migration 20~~ applied 2026-11-29, turn on `integrations`, then check preferences live
 - [ ] **Decision:** an email provider and its key; then the adapter and a scheduled worker (service role) that sends the queue; invitation emails can use it too
 - [ ] Connectors (LMS, SIS, SSO, messaging, webhooks) once a university provides credentials; reading secrets from Supabase Vault or the hosting's environment
 - [ ] Digest emails; SMS and push
 
-## Phase 15: Subscriptions & commercial 🟡 built and tested locally; migration 21 not applied
+## Phase 15: Subscriptions & commercial 🟡 built and tested locally; migration 21 applied 2026-11-29
 
 - [x] Migration 21 `subscriptions`: plans, one subscription per university, manual payments that renew, the status sweep, limits by triggers and a plan-wide AI cap in every AI gate, the usage report (ADR-035). 9 DB tests, local only
 - [x] Platform pages: plans, a university's subscription and payments, the monthly usage report with the renewal check
 - [x] The plan on the university's settings page; "plan limit reached" message
 - [x] Tests: unit 265 (10 new), DB 289 (9 new), browser 154 (5 new)
-- [ ] **Apply migration 21** (with 12–20), create the first plans, assign them, and run the renewal check live
+- [~] ~~Apply migration 21~~ applied 2026-11-29, create the first plans, assign them, and run the renewal check live
 - [ ] A scheduled renewal check (service role); reminders before a trial or period ends (needs the email provider)
 - [ ] **Decision:** online payments and invoices (a provider), proration, storage limits
 - [ ] Visual check of the platform billing pages with real data
 
-## Phase 16: Security, QA, production readiness 🟡 review done, fixes tested locally; migrations 22–23 not applied
+## Phase 16: Security, QA, production readiness 🟡 review done, fixes tested locally; migrations 22–23 applied 2026-11-29
 
 - [x] Nonce CSP for signed-in pages; header fixes (microphone for voice, HSTS preload, interest-cohort)
 - [x] Shared rate limits (migration 22); trusted client-IP header
@@ -239,7 +239,7 @@ Current state: `PROJECT_STATUS.md` · Audit history: `docs/IMPLEMENTATION_AUDIT.
 - [x] RLS and privilege coverage test; secret scan (files and history); dependency audit; upload fuzzing; log redaction
 - [x] Security review report (`docs/security-review.md`), backup restore runbook
 - [x] Tests: unit 285 (20 new), DB 303 (14 new), browser 157 (3 new)
-- [ ] **Apply migrations 22–23** (with 12–21); set `RATE_LIMIT_SECRET` and, behind Cloudflare, `TRUSTED_IP_HEADER`
+- [~] ~~Apply migrations 22–23~~ applied 2026-11-29; set `RATE_LIMIT_SECRET` and, behind Cloudflare, `TRUSTED_IP_HEADER`
 - [ ] Test two-step sign-in live (set up, sign in with a code, remove; a platform account without it is sent to set-up)
 - [ ] Run the prompt-injection eval with the API key; perform the backup restore drill
 - [ ] pdf.js late rejection: find the root cause or move PDF extraction to an isolated worker
@@ -248,7 +248,7 @@ Current state: `PROJECT_STATUS.md` · Audit history: `docs/IMPLEMENTATION_AUDIT.
 
 ## Phase 17: Demo, deployment & launch 🟡 ready to deploy, not deployed
 
-- [x] Migration 24 `demo`: demo content and a demo reset for demo universities only; Reset demo button. 3 DB tests, local only
+- [x] Migration 24 `demo`: demo content and a demo reset for demo universities only; Reset demo button. 3 DB tests; applied 2026-11-29
 - [x] Monitoring: request-error reports, deep health check with version
 - [x] CI workflow (GitHub Actions)
 - [x] Deployment runbook, launch checklist, demo script (en/ar)

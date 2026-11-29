@@ -245,3 +245,11 @@ Chronological log of significant work. For the current snapshot see `PROJECT_STA
 - **Docs:** deployment runbook, launch checklist, demo script in English and Arabic, ADR-037.
 - **Found while building:** the secret scan would have failed CI on its own test fixtures (fake keys) in the git history; that one file is now an explicit exception.
 - **Not done on purpose:** the production deployment, which needs the owner's approval and accounts.
+
+## 2026-11-29 · Migrations 12–24 applied to "agent"
+
+- **Applied** with the owner's approval, one at a time, each verified byte-identical (MD5 of the stored statement equals the file): admissions_maintenance, tickets, analytics, academic, staff, workflows, campus, voice, notifications_integrations, subscriptions, rate_limits, mfa, demo.
+- Two confirmations from Supabase (destructive-looking statements in academic and campus) timed out the first time; nothing was applied partially (checked), and both went through after the owner approved.
+- **Files renamed** to the versions Supabase recorded (`20261129…`), so the CLI sees them as applied; contents unchanged. DB tests 306/306 after the rename.
+- **Advisors:** security: only expected findings (API functions callable by signed-in users, `public_admissions` and `rate_limit_hit` callable before sign-in, deny-all private tables). Performance: index and policy tuning suggestions, not blockers at pilot size. Listed in `supabase/README.md`.
+- **Not done:** the demo content has not been seeded on "agent"; Auth settings, Vercel variables and the platform owner bootstrap are still owner actions.
