@@ -253,3 +253,9 @@ Chronological log of significant work. For the current snapshot see `PROJECT_STA
 - **Files renamed** to the versions Supabase recorded (`20261129…`), so the CLI sees them as applied; contents unchanged. DB tests 306/306 after the rename.
 - **Advisors:** security: only expected findings (API functions callable by signed-in users, `public_admissions` and `rate_limit_hit` callable before sign-in, deny-all private tables). Performance: index and policy tuning suggestions, not blockers at pilot size. Listed in `supabase/README.md`.
 - **Not done:** the demo content has not been seeded on "agent"; Auth settings, Vercel variables and the platform owner bootstrap are still owner actions.
+
+## 2026-12-01 · First platform owner; two-step set-up fix
+
+- The owner signed up; their account was made platform owner (`platform_admins`, by SQL, as the bootstrap script does).
+- **Bug found live:** setting up the authenticator app never sent the first code to Supabase Auth. The confirm form read the set-up result from `useActionState`'s initial state, which React reads only once (it was still "idle"), so the server refused before any challenge and showed no error; the field was just cleared. Confirmed in the database: one unverified factor, zero challenges.
+- **Fix:** the factor id travels in the form and is checked against the caller's own unverified factors; errors are shown; codes typed with Arabic-Indic digits or with spaces are accepted (`src/lib/auth/code.ts`, tested). Unit tests 294/294, build OK.

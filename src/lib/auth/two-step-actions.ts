@@ -11,6 +11,7 @@ import { createRateLimiter } from '@/lib/rate-limit-shared'
 import { safeRedirectPath } from '@/lib/safe-redirect'
 import { isSupabaseConfigured } from '@/lib/supabase/config'
 import { createSupabaseServerClient } from '@/lib/supabase/server'
+import { normalizeCode } from './code'
 
 /**
  * Two-step sign-in (Phase 16, ADR-036): the code step after the password, and setting up or
@@ -25,7 +26,7 @@ export type TwoStepState =
   | { status: 'done' }
 
 const log = logger.child({ module: 'auth.two_step' })
-const codeSchema = z.string().trim().regex(/^\d{6}$/)
+const codeSchema = z.string().regex(/^[0-9]{6}$/)
 // Six-digit codes: few tries per person, shared across instances when configured.
 const userLimiter = createRateLimiter('auth.mfa.user', { limit: 10, windowMs: 10 * 60_000 })
 const ipLimiter = createRateLimiter('auth.mfa.ip', { limit: 30, windowMs: 10 * 60_000 })
@@ -52,7 +53,7 @@ export async function verifyTwoStep(_prev: TwoStepState, formData: FormData): Pr
   const locale = readLocale(formData)
   const s = await session()
   if (!s) return { status: 'error', error: 'notConfigured' }
-  const code = codeSchema.safeParse(formData.get('code'))
+  const code = codeSchema.safeParse(normalizeCode(formData.get('code')))
   if (!code.success) return { status: 'error', error: 'invalidCode' }
   if (await limited(s.userId)) return { status: 'error', error: 'rateLimited' }
   const factors = await s.supabase.auth.mfa.listFactors()
@@ -82,16 +83,28 @@ export async function startTwoStep(): Promise<TwoStepState> {
   return { status: 'enrolling', factorId: data.id, qrCode: data.totp.qr_code, secret: data.totp.secret }
 }
 
-/** Confirms the set-up with a first code; the session becomes a second-step session. */
-export async function confirmTwoStep(prev: TwoStepState, formData: FormData): Promise<TwoStepState> {
+/**
+ * Confirms the set-up with a first code; the session becomes a second-step session. The factor id
+ * comes from the form (the set-up step's result), and must be one of the caller's own factors that
+ * is not verified yet.
+ */
+export async function confirmTwoStep(_prev: TwoStepState, formData: FormData): Promise<TwoStepState> {
   const s = await session()
   if (!s) return { status: 'error', error: 'notConfigured' }
-  if (prev.status !== 'enrolling') return { status: 'error', error: 'generic' }
-  const code = codeSchema.safeParse(formData.get('code'))
-  if (!code.success) return { ...prev }
+  const factorId = z.uuid().safeParse(formData.get('factorId'))
+  if (!factorId.success) return { status: 'error', error: 'generic' }
+  const code = codeSchema.safeParse(normalizeCode(formData.get('code')))
+  if (!code.success) return { status: 'error', error: 'invalidCode' }
   if (await limited(s.userId)) return { status: 'error', error: 'rateLimited' }
-  const { error } = await s.supabase.auth.mfa.challengeAndVerify({ factorId: prev.factorId, code: code.data })
-  if (error) return { ...prev }
+  const factors = await s.supabase.auth.mfa.listFactors()
+  if (!(factors.data?.all ?? []).some((f) => f.id === factorId.data && f.status === 'unverified')) {
+    return { status: 'error', error: 'generic' }
+  }
+  const { error } = await s.supabase.auth.mfa.challengeAndVerify({ factorId: factorId.data, code: code.data })
+  if (error) {
+    log.info('auth.two_step_setup_refused', { code: error.code })
+    return { status: 'error', error: 'invalidCode' }
+  }
   const next = safeRedirectPath(formData.get('next'), '')
   if (next) redirect(next)
   return { status: 'done' }

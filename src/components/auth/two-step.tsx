@@ -14,7 +14,7 @@ const idle: TwoStepState = { status: 'idle' }
 function CodeInput({ label }: { label: string }) {
   return (
     <Field label={label}>
-      <Input name="code" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" maxLength={6} required dir="ltr" className="text-center font-mono text-lg tracking-[0.4em]" autoFocus />
+      <Input name="code" inputMode="numeric" autoComplete="one-time-code" maxLength={8} required dir="ltr" className="text-center font-mono text-lg tracking-[0.4em]" autoFocus />
     </Field>
   )
 }
@@ -42,10 +42,12 @@ export function VerifyCodeForm({ locale, next, copy }: { locale: string; next?: 
 /** Setting up an authenticator app: start, scan, confirm with a first code. */
 export function TwoStepSetup({ next, copy }: { next?: string; copy: Copy }) {
   const [started, start] = useActionState(startTwoStep, idle)
-  const [confirmed, confirm] = useActionState(confirmTwoStep, started)
-  const current = confirmed.status === 'enrolling' || confirmed.status === 'done' ? confirmed : started
+  // The confirm step has its own state; the factor travels in the form (not in the initial state,
+  // which useActionState reads only once).
+  const [confirmed, confirm] = useActionState(confirmTwoStep, idle)
+  const current = started
 
-  if (current.status === 'done') return <Alert variant="success" role="status" title={copy.done} />
+  if (confirmed.status === 'done') return <Alert variant="success" role="status" title={copy.done} />
   if (current.status !== 'enrolling') {
     return (
       <form action={start} className="space-y-4">
@@ -58,6 +60,7 @@ export function TwoStepSetup({ next, copy }: { next?: string; copy: Copy }) {
   return (
     <form action={confirm} className="space-y-4" noValidate>
       {next ? <input type="hidden" name="next" value={next} /> : null}
+      <input type="hidden" name="factorId" value={current.factorId} />
       <p className="text-sm">{copy.scan}</p>
       {/* eslint-disable-next-line @next/next/no-img-element -- an SVG data URL from Supabase Auth */}
       <img src={current.qrCode} alt={copy.qrAlt} width={192} height={192} className="mx-auto size-48 rounded-lg bg-white p-2" />
@@ -67,7 +70,7 @@ export function TwoStepSetup({ next, copy }: { next?: string; copy: Copy }) {
           {current.secret}
         </code>
       </p>
-      {confirmed !== started && confirmed.status === 'enrolling' ? <Alert variant="danger" role="alert" title={copy.errors.invalidCode} /> : null}
+      <ErrorAlert state={confirmed} copy={copy} />
       <CodeInput label={copy.code} />
       <SubmitButton pendingLabel={copy.loading}>{copy.confirm}</SubmitButton>
     </form>
