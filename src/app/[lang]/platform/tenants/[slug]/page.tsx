@@ -14,6 +14,7 @@ import { BILLING_ROLES } from '@/lib/billing/view'
 import { localizedPath } from '@/lib/i18n/config'
 import { getI18n } from '@/lib/i18n/server'
 import { grantSupportAccess, resetDemoAction, revokeSupportAccess, setTenantFeature, setTenantStatus } from '@/lib/management/platform-actions'
+import { countMessage } from '@/lib/management/count-message'
 import { getPlatformTenant, listInvitations, listPlatformStaff } from '@/lib/management/queries'
 import { formatDate, formMessages, roleLabel, TENANT_STATUS_VARIANT } from '@/lib/management/view'
 import { revokeInvitation } from '@/lib/management/workspace-actions'
@@ -121,7 +122,7 @@ export default async function PlatformTenantPage({ params }: PageProps<'/[lang]/
               <div className="space-y-2">
                 <h3 className="text-sm font-semibold">{d.demoHeading}</h3>
                 <p className="text-xs text-muted-foreground">{d.demoDescription}</p>
-                <ActionForm action={resetDemoAction} hidden={hidden} messages={messages} confirmMessage={d.demoConfirm} renderSuccess={(r) => d.demoDone(r?.deleted ?? 0)}>
+                <ActionForm action={resetDemoAction} hidden={hidden} messages={messages} confirmMessage={d.demoConfirm} successCount={countMessage('deleted', d.demoDone)}>
                   <SubmitButton variant="secondary">{d.demoReset}</SubmitButton>
                 </ActionForm>
               </div>

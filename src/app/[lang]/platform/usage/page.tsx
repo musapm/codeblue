@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { countMessage } from '@/lib/management/count-message'
 import { BarChart3, ChevronLeft, ChevronRight, RefreshCw } from 'lucide-react'
 import { PageHeader } from '@/components/app-shell/page-header'
 import { SubmitButton } from '@/components/forms/submit-button'
@@ -113,7 +114,7 @@ export default async function UsagePage({ searchParams }: PageProps<'/[lang]/pla
               <CardDescription>{t.sweepHint}</CardDescription>
             </CardHeader>
             <CardContent>
-              <ActionForm action={runSweepAction} messages={formMessages(dict)} renderSuccess={(d) => t.sweepDone(d?.changed ?? 0)}>
+              <ActionForm action={runSweepAction} messages={formMessages(dict)} successCount={countMessage('changed', t.sweepDone)}>
                 <SubmitButton variant="secondary" pendingLabel={dict.management.saving}>
                   <RefreshCw aria-hidden />
                   {t.sweep}

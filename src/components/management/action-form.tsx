@@ -57,6 +57,15 @@ function HiddenFields({ values }: { values?: Record<string, string | undefined> 
   )
 }
 
+/** A count message that can cross from a Server to a Client Component (strings only). */
+export type CountMessage = { field: string; one: string; other: string }
+
+function formatCount(m: CountMessage, data: unknown): string {
+  const raw = data && typeof data === 'object' ? (data as Record<string, unknown>)[m.field] : undefined
+  const n = typeof raw === 'number' ? raw : 0
+  return (n === 1 ? m.one : m.other).replace('{n}', String(n))
+}
+
 export function ActionForm<T>({
   action,
   hidden,
@@ -65,6 +74,7 @@ export function ActionForm<T>({
   resetOnSuccess,
   showSuccess = true,
   renderSuccess,
+  successCount,
   className,
   children,
   encType,
@@ -75,7 +85,10 @@ export function ActionForm<T>({
   confirmMessage?: string
   resetOnSuccess?: boolean
   showSuccess?: boolean
+  /** Client components only: a function cannot be passed from a Server Component. */
   renderSuccess?: (data: T | undefined) => ReactNode
+  /** For Server Components: a success message with a count from the result (see countMessage). */
+  successCount?: CountMessage
   className?: string
   children: ReactNode
   encType?: 'multipart/form-data'
@@ -97,7 +110,12 @@ export function ActionForm<T>({
         </Alert>
       ) : null}
       {state.status === 'success' && renderSuccess ? renderSuccess(state.data) : null}
-      {state.status === 'success' && !renderSuccess && showSuccess && messages.saved ? (
+      {state.status === 'success' && !renderSuccess && successCount ? (
+        <Alert variant="success" role="status">
+          {formatCount(successCount, state.data)}
+        </Alert>
+      ) : null}
+      {state.status === 'success' && !renderSuccess && !successCount && showSuccess && messages.saved ? (
         <Alert variant="success" role="status">
           {messages.saved}
         </Alert>
