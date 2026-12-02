@@ -249,10 +249,11 @@ export const ar = (brand: PlatformBranding): Dictionary => ({
     primaryNav: 'التنقل في مساحة العمل',
     sections: {
       main: '',
-      assistants: 'وكلاء الذكاء الاصطناعي',
-      operations: 'العمليات',
+      work: 'العمل اليومي',
+      content: 'المحتوى والمساعدون',
       insights: 'التحليلات',
       administration: 'الإدارة',
+      advanced: 'متقدم',
     },
     items: {
       overview: 'نظرة عامة',
@@ -321,7 +322,7 @@ export const ar = (brand: PlatformBranding): Dictionary => ({
       title: (university: string) => `مساحة عمل ${university}`,
       intro: 'هذه مساحة الإدارة الخاصة بجامعتك. تصبح الوحدات متاحة تدريجياً مع إطلاق المنصة.',
       noFakeData: 'تظهر أرقام الاستخدام هنا لمن يملك صلاحية عرض التحليلات، محسوبة من النشاط الحقيقي فقط. لا تُعرض أي أرقام تجريبية.',
-      setupTitle: 'قائمة الإعداد',
+      setupTitle: 'ابدأ من هنا',
       setupSubtitle: 'الترتيب المقترح لإطلاق المساعد في جامعتك.',
       steps: [
         { title: 'تهيئة الهوية البصرية', body: 'حدّد الشعار والألوان واسم المساعد ورسالة الترحيب.', phase: 3, href: 'settings/branding' },
@@ -330,6 +331,8 @@ export const ar = (brand: PlatformBranding): Dictionary => ({
         { title: 'رفع الوثائق الرسمية', body: 'الدليل الطلابي والتقويم الأكاديمي والرسوم واللوائح والأسئلة الشائعة.', phase: 4, href: 'knowledge' },
         { title: 'إطلاق مساعد الطلاب', body: 'اختبر الإجابات والمصادر، ثم انشره للطلاب.', phase: 5, href: 'assistant' },
       ],
+      progress: (done: number, total: number) => `أُنجزت ${done} من ${total} خطوات`,
+      done: 'تم',
       currentStatus: 'الحالة',
       available: 'متاح',
     },

@@ -251,10 +251,11 @@ export const en = (brand: PlatformBranding) => ({
     primaryNav: 'Workspace navigation',
     sections: {
       main: '',
-      assistants: 'AI agents',
-      operations: 'Operations',
+      work: 'Daily work',
+      content: 'Content & assistants',
       insights: 'Insights',
       administration: 'Administration',
+      advanced: 'Advanced',
     } as Record<string, string>,
     items: {
       overview: 'Overview',
@@ -323,7 +324,7 @@ export const en = (brand: PlatformBranding) => ({
       title: (university: string) => `${university} workspace`,
       intro: 'This is the administration workspace for your university. Modules become available as the platform is rolled out.',
       noFakeData: 'Usage figures appear here for people who can view analytics, computed from real activity only. No sample numbers are shown.',
-      setupTitle: 'Setup checklist',
+      setupTitle: 'Start here',
       setupSubtitle: 'Recommended order for launching the assistant at your university.',
       steps: [
         { title: 'Configure branding', body: 'Set your logo, colors, assistant name and welcome message.', phase: 3, href: 'settings/branding' },
@@ -332,6 +333,8 @@ export const en = (brand: PlatformBranding) => ({
         { title: 'Upload official documents', body: 'Handbook, academic calendar, fees, policies and FAQs.', phase: 4, href: 'knowledge' },
         { title: 'Launch the student assistant', body: 'Test answers and citations, then publish to students.', phase: 5, href: 'assistant' },
       ],
+      progress: (done: number, total: number) => `${done} of ${total} steps done`,
+      done: 'Done',
       currentStatus: 'Status',
       available: 'Available',
     },

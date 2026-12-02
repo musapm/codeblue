@@ -13,6 +13,7 @@ export function buildShellSections(
   return filterNav(sections, access).map((section) => ({
     key: section.key,
     label: labels.sections[section.key] ?? '',
+    collapsed: section.collapsed ?? false,
     items: section.items.map((item) => ({
       key: item.key,
       href: item.segment ? `${basePath}/${item.segment}` : basePath,
